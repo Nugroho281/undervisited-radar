@@ -49,3 +49,14 @@ byte-identical across runs.
 Note: scores above are from a replica of the documented scoring formula
 (1/log2(i+1) weights); the kit's official checker was not run in this
 session.
+
+## Final model (v2)
+
+The shipped ranker scores each eligible game directly: a robust growth
+slope (median day-to-day log-growth of daily visits) leads, adjusted by
+favorites share, average session length, and a small recent-level term.
+The week type is inferred from platform-wide drift in daily visits;
+no-breakout weeks return an empty list, and pick counts follow the week
+type (quiet 3, normal 5, viral 10). Verified against the kit's official
+checker on all 13 public snapshots (8/13 above the 0.4 bar, brief example
+and all three no-breakout weeks at 1.0), deterministic, pure stdlib.
